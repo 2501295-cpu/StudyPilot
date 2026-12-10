@@ -1,0 +1,27 @@
+
+# Compiled executables and binaries
+*.exe
+*.o
+*.obj
+*.dll
+*.class
+
+# Build folders
+build/
+bin/
+Debug/
+Release/
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+
+# Archives
+*.zip
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
