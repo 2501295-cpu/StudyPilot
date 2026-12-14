@@ -1,0 +1,43 @@
+<!-- index page lets students sign in, register, or reset a password -->
+<!DOCTYPE html>
+<html lang="en">
+<!-- page head loads the title, styles, and required page scripts -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyPilot — Admin Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- page body contains the controls and content shown to the user -->
+<body class="role-admin">
+<!-- main content contains the key features of this page -->
+<main class="auth-wrap">
+<!-- welcome section introduces the study planner and its main features -->
+  <section class="pitch">
+    <div class="logo"><b>🛡️</b>StudyPilot <small>ADMIN</small></div>
+    <h1>Admin <span class="grad-text">console</span></h1>
+    <p>Watch students live, send messages and e-mails, and read what students write to you.</p>
+  </section>
+<!-- account section contains the sign-in and registration forms -->
+  <section class="card auth-card">
+    <h2>Admin login</h2>
+    <p class="sub">Only administrators can sign in here</p>
+<!-- sign-in form collects the student username and password -->
+    <form id="loginForm" class="form">
+      <div class="field"><label>Username</label><input id="liUser" placeholder="admin username" required autocomplete="username"></div>
+      <div class="field"><label>Password</label><input id="liPass" type="password" placeholder="••••••••" required autocomplete="current-password"></div>
+      <button class="btn block" id="liBtn" type="submit">Login →</button>
+      <p class="msg" id="liMsg"></p>
+    </form>
+  </section>
+</main>
+<!-- loads the api address and session settings for this page -->
+<script src="config.js"></script>
+<!-- loads shared session, api, alert, and page helper functions -->
+<script src="common.js"></script>
+<!-- checks admin access before opening the console -->
+<script src="admin-auth.js"></script>
+</body>
+</html>

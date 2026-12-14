@@ -1,0 +1,52 @@
+/* welcome overlay styles present the introduction and student notice */
+:root{--w1:var(--a1,var(--accent,#7c5cff));--w2:var(--a2,var(--accent-2,#22d3ee))}
+html.sp-wlock,html.sp-wlock body{overflow:hidden}
+.spw{position:fixed;inset:0;z-index:9999;display:grid;overflow-y:auto;padding:16px 14px;
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--w1) 28%,var(--bg,#070b16)),var(--bg,#070b16) 70%);
+  color:var(--text,#eaf0ff);font-family:var(--body,'Plus Jakarta Sans',system-ui,sans-serif);
+  transition:opacity .5s ease,transform .5s ease,visibility .5s}
+.spw.out{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
+.spw *{box-sizing:border-box}
+.spw-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.spw-bg i{position:absolute;bottom:-60px;font-style:normal;opacity:0;animation:spwFloat linear infinite}
+@keyframes spwFloat{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.3}100%{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+
+.spw-card{position:relative;width:min(460px,100%);margin:auto;padding:18px 20px 20px;text-align:center;
+  background:var(--card,rgba(255,255,255,.06));border:1px solid var(--line,rgba(255,255,255,.12));border-radius:22px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow,0 25px 70px -25px #000);
+  animation:spwPop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes spwPop{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
+
+.spw-title{font-family:var(--head,inherit);font-size:clamp(19px,5vw,23px);font-weight:800;margin:12px 0 2px;letter-spacing:.02em}
+.spw-title span{background:linear-gradient(135deg,var(--w1),var(--w2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spw-type{min-height:20px;color:var(--dim,#9aa7c4);font-size:13.5px}
+.spw-type::after{content:"▍";margin-left:2px;animation:spwBlink 1s steps(1) infinite;color:var(--w2)}
+@keyframes spwBlink{50%{opacity:0}}
+
+/* notice styles explain the service limits below the welcome graphic */
+.spw-dis{text-align:left;margin-top:12px;padding-top:12px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
+.spw-dis h2{font-family:var(--head,inherit);font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.spw-dis .lead{color:var(--dim,#9aa7c4);font-size:12.8px;line-height:1.55}
+.spw-feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0}
+.spw-feat li{padding:8px 10px;border-radius:12px;background:var(--card2,rgba(255,255,255,.06));border:1px solid var(--line);
+  font-size:11.5px;line-height:1.35;color:var(--dim,#9aa7c4);opacity:0;transform:translateY(8px);animation:spwIn .45s ease forwards}
+.spw-feat li b{display:block;font-size:12.3px;color:var(--text);margin-bottom:1px}
+@keyframes spwIn{to{opacity:1;transform:none}}
+.spw-note{display:flex;gap:8px;padding:9px 11px;border-radius:12px;font-size:11.5px;line-height:1.5;color:var(--dim,#9aa7c4);
+  background:color-mix(in srgb,var(--warn,#fbbf24) 11%,transparent);border:1px solid color-mix(in srgb,var(--warn,#fbbf24) 38%,transparent)}
+.spw-note b{color:var(--text)}
+.spw-agree{position:relative;display:flex;gap:10px;align-items:center;margin:12px 0 11px;cursor:pointer;font-size:13px;user-select:none}
+.spw-agree input{position:absolute;opacity:0;pointer-events:none}
+.spw-agree .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;
+  transition:.2s;background:var(--field,rgba(0,0,0,.3));font-size:14px;color:transparent}
+.spw-agree input:checked+.box{background:linear-gradient(135deg,var(--w1),var(--w2));border-color:transparent;color:#fff;transform:scale(1.08)}
+.spw-agree input:focus-visible+.box{outline:2px solid var(--w2);outline-offset:2px}
+.spw-go{width:100%;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14.5px;padding:13px 20px;border-radius:13px;color:#fff;
+  background:linear-gradient(135deg,var(--w1),var(--w2));box-shadow:0 12px 34px -12px var(--w1);transition:transform .15s,opacity .2s,filter .2s}
+.spw-go:hover:not(:disabled){transform:translateY(-2px)}
+.spw-go:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
+.spw-go.ready{animation:spwPulse 1.8s ease-in-out infinite}
+@keyframes spwPulse{0%,100%{box-shadow:0 12px 34px -12px var(--w1)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--w1) 25%,transparent),0 12px 34px -12px var(--w1)}}
+.spw canvas{position:fixed;inset:0;pointer-events:none;z-index:3}
+@media (max-width:380px){.spw-feat{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.spw *{animation-duration:.01s!important;animation-iteration-count:1!important}}

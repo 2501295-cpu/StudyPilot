@@ -1,0 +1,86 @@
+<!-- profile page lets students view and update their account details -->
+<!DOCTYPE html>
+<html lang="en">
+<!-- page head loads the title, styles, and required page scripts -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyPilot — Your profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- page body contains the controls and content shown to the user -->
+<body>
+<!-- main content contains the key features of this page -->
+<main style="min-height:100vh;display:grid;place-items:center;padding:24px">
+  <div style="width:min(560px,100%);display:flex;flex-direction:column;gap:22px;align-items:center">
+    <div class="logo"><b>🚀</b>StudyPilot</div>
+
+<!-- account section contains the sign-in and registration forms -->
+    <section class="card auth-card" style="max-width:none">
+      <div class="steps"><i class="on"></i><i id="stepDot"></i></div>
+
+
+      <div id="p-ask" class="view">
+        <h2>Welcome, <span class="grad-text" id="pName">friend</span> 🎉</h2>
+        <p class="sub">Would you like to create your profile now?<br>It helps StudyPilot's AI coach give you better advice.</p>
+        <div class="big-choice">
+          <button class="choice primary" id="yesBtn"><span class="ci">🎓</span><b>Yes, set it up</b><span>Takes 20 seconds</span></button>
+          <button class="choice" id="skipBtn"><span class="ci">⏭️</span><b>Skip for now</b><span>You can do it later</span></button>
+        </div>
+      </div>
+
+
+      <div id="p-form" class="view hidden">
+        <h2>Tell us about your studies</h2>
+        <p class="sub">You can change this anytime from your dashboard</p>
+<!-- profile form saves changes to the student account -->
+        <form id="profileForm" class="form">
+          <div class="field"><label>Degree</label><input id="sDegree" placeholder="e.g. BS Computer Science" required></div>
+          <div class="field"><label>University</label><input id="sUni" placeholder="e.g. Air University" required></div>
+          <div class="field"><label>Current semester</label>
+            <select id="sSem" required>
+              <option value="">Select semester…</option>
+              <option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option>
+              <option value="5">Semester 5</option><option value="6">Semester 6</option><option value="7">Semester 7</option><option value="8">Semester 8</option>
+            </select>
+          </div>
+          <button class="btn block" type="submit">Save & go to dashboard →</button>
+          <button class="btn ghost block" type="button" id="backBtn">← Back</button>
+          <p class="msg" id="pMsg"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+<!-- loads the api address and session settings for this page -->
+<script src="config.js"></script>
+<!-- loads shared session, api, alert, and page helper functions -->
+<script src="common.js"></script>
+<!-- loads a script used by this page -->
+<script>
+(async function () {
+  const me = await requireRole('student');
+  if (!me) return;
+  pName.textContent = (me.name || me.username).split(' ')[0];
+  const done = () => { localStorage.setItem(Session.promptedKey(me.sid), '1'); location.href = 'student.html'; };
+
+  skipBtn.onclick = done;
+  yesBtn.onclick = () => { pAsk(false); };
+  backBtn.onclick = () => { pAsk(true); };
+  function pAsk(showAsk) {
+    document.getElementById('p-ask').classList.toggle('hidden', !showAsk);
+    document.getElementById('p-form').classList.toggle('hidden', showAsk);
+    stepDot.classList.toggle('on', !showAsk);
+  }
+  profileForm.onsubmit = async e => {
+    e.preventDefault();
+    const r = await api('/api/profile/set', { degree: sDegree.value.trim(), university: sUni.value.trim(), semester: +sSem.value });
+    if (!r.ok) { pMsg.textContent = '⚠ ' + r.error; return; }
+    done();
+  };
+})();
+</script>
+</body>
+</html>

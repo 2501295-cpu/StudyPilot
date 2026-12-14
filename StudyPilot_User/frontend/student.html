@@ -1,0 +1,205 @@
+<!-- student page shows tasks, courses, progress, and study tools -->
+<!DOCTYPE html>
+<html lang="en">
+<!-- page head loads the title, styles, and required page scripts -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyPilot — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- page body contains the controls and content shown to the user -->
+<body>
+
+<header class="topbar card">
+  <div class="logo"><b>🚀</b><span>StudyPilot</span></div>
+  <div class="spacer"></div>
+  <span class="live" id="live"><i></i><span>connecting…</span></span>
+
+  <div class="menu-wrap">
+    <button class="icon-btn" id="bellBtn" title="Messages from admin">🔔<span class="badge-dot hidden" id="bellCount">0</span></button>
+    <div class="menu card bell-list" id="bellMenu"><div class="empty">No messages yet</div></div>
+  </div>
+
+  <div class="menu-wrap">
+    <div class="avatar" id="avatar" style="cursor:pointer"></div>
+    <div class="menu card" id="userMenu">
+      <div class="who"><b id="mName"></b><span id="mUser"></span></div>
+      <button id="profileBtn">👤 My profile</button>
+      <button id="logoutBtn">🚪 Logout</button>
+    </div>
+  </div>
+</header>
+
+<!-- main content contains the key features of this page -->
+<main class="page">
+<!-- page heading introduces the dashboard and its main actions -->
+  <section class="hero">
+    <div>
+      <h1>Hello, <span class="grad-text" id="heroName"></span> 👋</h1>
+      <p id="heroDate"></p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="addTaskBtn">＋ New task</button>
+      <button class="btn ghost" id="addCourseBtn">＋ New course</button>
+    </div>
+  </section>
+
+<!-- overview section shows task priority and completion totals -->
+  <section class="grid-top">
+    <article class="card priority" id="priorityCard"></article>
+    <div class="stats">
+      <div class="card stat"><b id="sPending">0</b><span>Pending</span></div>
+      <div class="card stat good"><b id="sDone">0</b><span>Done</span></div>
+      <div class="card stat bad"><b id="sOverdue">0</b><span>Overdue</span></div>
+      <div class="card stat warn"><b id="sHours">0</b><span>Hours left</span></div>
+    </div>
+  </section>
+
+<!-- main dashboard section shows the task or student table and related tools -->
+  <section class="grid-main">
+    <article class="card panel">
+      <div class="panel-head"><h2>📝 Mission board</h2><div class="progress sub" id="progressText"></div></div>
+      <div class="toolbar">
+        <div class="seg" id="filterSeg">
+          <button class="active" data-f="priority">Priority</button>
+          <button data-f="deadline">Deadline</button>
+          <button data-f="pending">Pending</button>
+          <button data-f="overdue">Overdue</button>
+          <button data-f="done">Completed</button>
+        </div>
+        <input id="searchBox" placeholder="🔍 Search by title…">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>Course</th><th>Due</th><th>Status</th><th>Score</th><th></th></tr></thead>
+          <tbody id="taskBody"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <div class="stack">
+      <article class="card panel">
+        <div class="panel-head"><h2>📚 Courses</h2></div>
+        <div id="courseList"></div>
+      </article>
+      <article class="card panel">
+        <div class="panel-head"><h2>🧰 Tools</h2></div>
+        <div class="pill-row">
+          <button class="btn ghost sm" id="prioBtn">📧 Email priority list</button>
+          <button class="btn ghost sm" id="remBtn">⏰ Send reminders</button>
+          <button class="btn ghost sm" id="undoBtn">↺ Undo delete</button>
+        </div>
+        <div id="deletedList" style="margin-top:14px"></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+
+<footer class="card site-footer" id="siteFooter">
+  <div>
+    <h3>📞 Need help? Contact <span id="ctName">Ahmed</span></h3>
+    <p class="sub">Message me on WhatsApp, e-mail me, or write to me right here.</p>
+    <div class="contact-list">
+      <a class="contact-link wa" id="ctWa" target="_blank" rel="noopener"><i>💬</i><div><b>WhatsApp</b><span id="ctWaText"></span></div></a>
+      <a class="contact-link" id="ctMail"><i>✉️</i><div><b>E-mail</b><span id="ctMailText"></span></div></a>
+    </div>
+  </div>
+  <div>
+    <h3>💬 Send me a message</h3>
+    <p class="sub">It goes straight to my StudyPilot admin inbox.</p>
+<!-- form collects information needed for this page action -->
+    <form id="msgForm" class="form" style="margin-top:14px">
+      <div class="field"><textarea id="msgText" rows="4" maxlength="500" placeholder="Write your message…" required></textarea></div>
+      <button class="btn block" id="msgBtn" type="submit">Send message ➤</button>
+    </form>
+  </div>
+  <div class="foot-note">© StudyPilot · <span id="ctName2">Ahmed</span> · <span id="ctPhone2"></span></div>
+</footer>
+
+
+<div class="overlay" id="taskModal"><div class="card modal">
+  <button class="x" onclick="closeModal('taskModal')">✕</button>
+  <h2>New task</h2><p class="sub">Add something you need to get done</p>
+<!-- task form collects the course, title, deadline, and workload -->
+  <form id="taskForm" class="form">
+    <div class="field"><label>Course</label><select id="tCourse" required></select></div>
+    <div class="field"><label>Title</label><input id="tTitle" placeholder="e.g. Assignment 2" required></div>
+    <div class="row2">
+      <div class="field"><label>Deadline</label><input id="tDeadline" type="date" required></div>
+      <div class="field"><label>Estimated hours</label><input id="tHours" type="number" min="0.1" step="0.1" placeholder="2.5" required></div>
+    </div>
+    <div class="field"><label>Difficulty</label><select id="tDiff"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></div>
+    <button class="btn block" type="submit">Add task</button>
+  </form>
+</div></div>
+
+<div class="overlay" id="deadlineModal"><div class="card modal">
+  <button class="x" onclick="closeModal('deadlineModal')">✕</button>
+  <h2>Edit deadline</h2><p class="sub">Choose a date after the current deadline</p>
+<!-- form collects information needed for this page action -->
+  <form id="deadlineForm" class="form">
+    <input id="deadlineTaskId" type="hidden">
+    <div class="field"><label>New deadline</label><input id="deadlineDate" type="date" required></div>
+    <button class="btn block" type="submit">Update deadline</button>
+  </form>
+</div></div>
+
+<div class="overlay" id="courseModal"><div class="card modal">
+  <button class="x" onclick="closeModal('courseModal')">✕</button>
+  <h2>New course</h2><p class="sub">Courses group your tasks</p>
+<!-- course form collects the details for a new course -->
+  <form id="courseForm" class="form">
+    <div class="row2">
+      <div class="field"><label>Course ID</label><input id="cId" placeholder="CS101" required></div>
+      <div class="field"><label>Credits</label><select id="cCred"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></div>
+    </div>
+    <div class="field"><label>Course name</label><input id="cName" placeholder="Data Structures" required></div>
+    <div class="field"><label>Difficulty</label><select id="cDiff"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></div>
+    <button class="btn block" type="submit">Add course</button>
+  </form>
+</div></div>
+
+<div class="overlay" id="profileModal"><div class="card modal">
+  <button class="x" onclick="closeModal('profileModal')">✕</button>
+  <h2>My profile</h2><p class="sub">Used by your AI coach for better advice</p>
+<!-- profile form saves changes to the student account -->
+  <form id="profileForm" class="form">
+    <div class="field"><label>Degree</label><input id="pDegree" placeholder="BS Computer Science" required></div>
+    <div class="field"><label>University</label><input id="pUni" placeholder="Air University" required></div>
+    <div class="field"><label>Semester (1-8)</label><input id="pSem" type="number" min="1" max="8" required></div>
+    <button class="btn block" type="submit">Save profile</button>
+  </form>
+</div></div>
+
+
+<button class="fab" id="chatFab" title="Study AI">🤖</button>
+<aside class="card chat-dock" id="chatDock">
+  <header class="chat-head"><span class="pulse"></span> StudyPilot AI <button type="button" id="chatClose" class="x">✕</button></header>
+  <div class="chat-log" id="chatLog"></div>
+  <div class="quick" id="quickAsk">
+    <button type="button">What should I do first?</button>
+    <button type="button">Plan my week</button>
+    <button type="button">Explain my hardest task</button>
+  </div>
+  <div class="file-chips" id="fileChips"></div>
+  <footer class="chat-foot">
+    <label title="Attach file">📎<input type="file" id="chatFile" hidden multiple></label>
+    <input id="chatInput" placeholder="Ask about your studies…">
+    <button type="button" id="chatSend" class="btn sm">➤</button>
+  </footer>
+</aside>
+
+<!-- loads the api address and session settings for this page -->
+<script src="config.js"></script>
+<!-- loads shared session, api, alert, and page helper functions -->
+<script src="common.js"></script>
+<!-- loads the student dashboard and task behavior -->
+<script src="student.js"></script>
+<!-- loads the study assistant chat behavior -->
+<script src="chat.js"></script>
+</body>
+</html>
